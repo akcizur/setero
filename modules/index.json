@@ -1,0 +1,1 @@
+{"schemaVersion":1,"modules":[{"id":"nasa.videos","name":"NASA Video Library","provider":"nasa","enabled":true},{"id":"peertube.public","name":"PeerTube","provider":"peertube","enabled":false},{"id":"custom.m3u","name":"Vlastní M3U","provider":"m3u","enabled":false}]}
