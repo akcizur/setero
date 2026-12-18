@@ -1,0 +1,13 @@
+var fs=require("fs"),vm=require("vm"),assert=require("assert");
+var html=fs.readFileSync("index.html","utf8");
+assert(html.indexOf("js/providers.js")>=0);
+assert(html.indexOf("js/app.js")>=0);
+var context={window:{},Promise:Promise,XMLHttpRequest:function(){},encodeURIComponent:encodeURIComponent};
+context.window=context;
+vm.createContext(context);
+vm.runInContext(fs.readFileSync("js/providers.js","utf8"),context);
+assert(context.StreamHubProviders);
+assert.strictEqual(typeof context.StreamHubProviders.search,"function");
+assert.strictEqual(typeof context.StreamHubProviders.resolve,"function");
+JSON.parse(fs.readFileSync("modules/index.json","utf8"));
+console.log("OK: HTML references, provider API and module index.");
